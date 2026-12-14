@@ -24,7 +24,7 @@ Do not blur hook infrastructure with commit checks or CI.
 
 An agent must not assume Git hooks are active merely because `core.hooksPath` is configured. After `git worktree add`, run `npm run prepare` (or `npm run verify:git-hooks` after prepare) in the new worktree before committing.
 
-Cloud Agents: committed `.cursor/environment.json` runs `npm ci` (triggers `prepare`) then blocking `ENSURE_HOOKS_MODE=wait ENSURE_HOOKS_WAIT_SECS=120 sh scripts/ensure-hooks.sh` on start — no `cloud-agent-*` Node wrappers (no `.nvmrc` pin). Installing the team-harness marketplace plugin does not wire this repo by itself. After merging lifecycle changes, trigger and promote a new environment Build.
+Cloud Agents: committed `.cursor/environment.json` runs `npm ci` (triggers `prepare`) then `sh scripts/cloud-agent-start.sh` (blocking `ENSURE_HOOKS_MODE=wait` until agent-hooks bridge is live). No `cloud-agent-session-path.sh` or install wrappers (no `.nvmrc` pin). Installing the team-harness marketplace plugin does not wire this repo by itself. After merging lifecycle changes, trigger and promote a new environment Build.
 
 Session logging for hub work uses the global **team-harness** Savepoints integration (Cursor User Rules + marketplace plugin), not per-repo `AGENTS.md` activation. Package verification (`npm test`, `npm run verify`) still uses the pinned registry devDependency under `node_modules/` for published-artifact layout checks. Manual behavioral verification: [`skills/savepoints/verification.md`](skills/savepoints/verification.md). Consumer snippet: [`templates/consumer/AGENTS.md.snippet`](templates/consumer/AGENTS.md.snippet).
 
