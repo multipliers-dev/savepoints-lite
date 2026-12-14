@@ -41,4 +41,4 @@ const body = readFileSync(outfile, "utf8").replace(/^#!.*\n/, "");
 writeFileSync(outfile, `#!/usr/bin/env node\n${body}`);
 chmodSync(outfile, 0o755);
 
-console.log(`ok built ${outfile}`);
+console.error(`ok built ${outfile}`);
