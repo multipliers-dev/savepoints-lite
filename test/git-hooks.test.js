@@ -15,22 +15,22 @@ import { fileURLToPath } from "node:url";
 import { describe, it, expect, afterEach } from "vitest";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CANONICAL_TEAM_HARNESS_SHA = "09e837f";
+const CANONICAL_TEAM_HARNESS_SHA = "fe5186b";
 
-/** SHA-256 of team-harness scripts at merge commit 09e837f (canonical-lifecycle-release). */
+/** SHA-256 of team-harness scripts at merge commit fe5186b (team-harness 1.18.1). */
 const CANONICAL_SCRIPT_SHA256 = {
   "scripts/ensure-hooks.sh":
-    "a453df567a7739b18a837c97c446514b9d69cfaeca4acc48abae0c177fc66b2a",
+    "1f2d85b5c8daedab7eaa79ec5a45a0878a1f28b9de1d8778d872ce991c9770c3",
   "scripts/prepare-git-hooks.sh":
-    "d696b775f6237745c5e1fa2d921ed8517db858cdeb3bddec7b10921a13372f4f",
+    "5e59fe87b46fed9278ad8bbd46a29a9280cffafacde5a6b70b6792ba64d37e6e",
   "scripts/verify-git-hooks.sh":
     "2d7466b9681b75714687ad28148f972d6f5e5d04149451f5aa6965b58b0b2f22",
   "scripts/husky-shim-repair.sh":
-    "852caeebcb759c92dcd4a167e6618dca3cfda95ff0b1e130b89d75075c1f15fa",
+    "e95632a6fda7b24aa671e08aaabc4a971976d08a98473e443ef7e969a6597024",
   "scripts/session-ensure-git-hooks.sh":
     "e90ee33e3c06555146f359e456bd752571ba3907a781a1a92671385ed65518dd",
   "scripts/cloud-agent-start.sh":
-    "18e330c6c0d4a59d44af57c25b775d86cbc6fe4333da9ded5dc8dbc9c7c2fa06",
+    "129a4b07698b0feab5ef412285fcb177e59389f5706e1fa1c013b34c5318fab6",
 };
 
 const vendoredLayer1 = [
